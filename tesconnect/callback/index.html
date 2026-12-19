@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Returning to TesConnect…</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #16181d;
+      --muted: #5c6570;
+      --accent: #0b6e4f;
+      --accent-text: #ffffff;
+      --ring: rgba(11, 110, 79, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101214;
+        --card: #1b1e23;
+        --text: #f3f5f7;
+        --muted: #a7b0ba;
+        --accent: #3dcc8e;
+        --accent-text: #06281a;
+        --ring: rgba(61, 204, 142, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 26rem);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    #open-app {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #open-app:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Returning to TesConnect…</h1>
+    <p>If the app does not open automatically, use the button below.</p>
+    <a id="open-app">Open TesConnect</a>
+  </main>
+  <script>
+    const target = "tesconnect://callback" + window.location.search;
+    document.getElementById("open-app").href = target;
+    if (window.location.search) {
+      window.location.replace(target);
+    }
+  </script>
+</body>
+</html>
